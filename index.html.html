@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 عشانك إنتِ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at top,#1b1f3b,#050510);
+  font-family:"Tajawal",sans-serif;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* صفحة الباسورد */
+#passwordPage{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,#1b1f3b,#050510);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:5;
+}
+
+#passwordPage input{
+  padding:12px;
+  font-size:18px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+  margin-bottom:15px;
+  text-align:center;
+}
+
+#passwordPage button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  font-size:18px;
+  background:linear-gradient(45deg,#ff4da6,#ff8fd1);
+  color:white;
+  cursor:pointer;
+}
+
+/* نجوم */
+.star{
+  position:absolute;
+  width:2px;height:2px;
+  background:white;
+  animation:twinkle 4s infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.2}
+  50%{opacity:1}
+}
+
+.card{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(18px);
+  width:90%;
+  max-width:440px;
+  padding:35px;
+  border-radius:35px;
+  text-align:center;
+  box-shadow:0 30px 60px rgba(0,0,0,.6);
+  animation:enter 1.5s ease;
+  display:none; /* مخفي لحد ما يدخل الباسورد */
+}
+
+@keyframes enter{
+  from{opacity:0;transform:translateY(60px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.icon{
+  font-size:60px;
+  margin-bottom:10px;
+  animation:heartbeat 1.8s infinite;
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+}
+
+h2{
+  color:#ff9ecf;
+  text-shadow:0 0 15px #ff4da6;
+}
+
+#text{
+  margin-top:15px;
+  font-size:18px;
+  line-height:2;
+  min-height:150px;
+}
+
+.btn{
+  margin-top:30px;
+  padding:14px;
+  width:100%;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  background:linear-gradient(45deg,#ff4da6,#ff8fd1);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 20px #ff4da688;
+}
+
+/* قلوب نيون */
+.heart{
+  position:absolute;
+  bottom:-30px;
+  font-size:22px;
+  color:#ff4da6;
+  text-shadow:0 0 15px #ff4da6;
+  animation:float 7s linear infinite;
+}
+@keyframes float{
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* نهاية */
+.end{
+  font-size:22px;
+  color:#ffd1e8;
+  animation:fadeIn 2s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحة الباسورد -->
+<div id="passwordPage">
+  <h2>🔐 أدخل كلمة السر</h2>
+  <input type="password" id="passInput" placeholder="كلمة السر">
+  <button onclick="checkPassword()">دخول</button>
+  <p id="errorMsg" style="color:red;margin-top:10px;"></p>
+</div>
+
+<!-- الكارد الرئيسي -->
+<div class="card" id="card">
+  <div class="icon">💖</div>
+  <h2>رسالة ليكي إنتي💌</h2>
+  <p id="text"></p>
+  <button class="btn" onclick="next()">كملي يا حياتي😂👀❤️</button>
+</div>
+
+<script>
+// غير كلمة السر هنا
+const correctPassword = "6/6"; // <--- حط الباسورد اللي انت عايزه
+
+// الرسائل
+const messages=[
+"ده تاني كريسماس نخشه مع بعض 🎄❤️ بس أول كريسماس مش محسوب بالنسبالي 🙈الكريسماس ده مميز، عشان علاقتنا فيه أحلى من الأول بكتير 😂😍 كل سنة وإحنا مع بعض، وكل سنة وإنتي معايا يا حياتي 😉❤️❤️❤️❤️",
+"حرفيا يومي مش بيمشي غير بيكي ماسدج واجدة منك او ريكورد بس بحس ان كل حاجة تمام.. الفترة دي كلامنا قل اة سيكا بس معاكي عذرك🔪😂❤️❤️ Happy New year nono✨❤️",
+"ياترا بقي الحاجة اللي مفرحاني ايه👀❤️ ان حقيقي مفيش خناقة بتدوم بيننا يعني فعلا رغم اي مشكلة حصلت بيننا بكون عارف ان كدة كدة ملناش غير بعض وهنرجع تاني.. مش محتاج اقول بحبك قد ايه لان انتي كدة كدة عارفة بس حقيقي بتمني التفاهم اللي بيننا دة يفضل دايما🔒❤️ ربنا يخليكي ليا يا احلي نونو👶🏻 ✨",
+"فرحان جدا جدا جدا اني هخش السنة الجديدة وانتي معايا هلاقي فين واحدة قمورة ومحترمة وصوتها حلو وطبخها حلو وبتغير عليا وفنانة كبيرة جدا ومخرجة عظيمة يعني حقيقي زوجة متكاملة بس هديكي 9 من 10 عشان لسة مكالتش من ايدك😂❤️❤️❤️❤️ بس هانت والله😂❤️❤️❤️❤️❤️❤️❤️❤️❤️",
+"عندي احلام كتير معاكي وكدة كدة هتتحقق ف اعرفي اني وراكي وراكي ومش هسيبك والراجع عيل عامتا👀😂❤️ بس هديكي حتة تشويق كدة واقولك اني هدلعك👀🤌🏻❤️ 4 bambini😍😂?????",
+"امنيتي السنة دي تبطلي تويست💆‍♀️❤️",
+"لا بهزر😂❤️ امنيتي السنة دي اننا نفضل مع بعض دايما ومفيش حاجة تفرقنا ابدا ابدا ابدا لان حقيقي التفاهم اللي بيننا دة وكمية الحب والاحترام المتبادل واننا بنجر بعض ع الحاجات الحلوة حقيقي مش موجودين دلوقتي.. ف ربنا يخليكي ليا يا احلي نيني ف الدنيا وانا فعلا بشكر ربنا عليكي كل سنة واجمل واحدة ف الدنيا معايا❤️❤️❤️❤️ Happy New Year to the most beautiful Nene in the world! I hope we stay together forever🌏❤️ ",
+"هابي نيو يير يا ايريني ويارب تكون سنة سعيدة عليكي يا اغلي ما املك✨❤️.. بحبك اوي اوي يا ايريني🫂❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️",
+];
+
+let i=0;
+
+function typeText(msg){
+  text.innerHTML="";
+  let j=0;
+  let t=setInterval(()=>{
+    text.innerHTML+=msg[j];
+    j++;
+    if(j>=msg.length) clearInterval(t);
+  },50);
+}
+
+function next(){
+  if(i<messages.length){
+    typeText(messages[i]);
+    i++;
+    if(i===messages.length){
+      
+    }
+  }
+}
+
+// أول رسالة تظهر بعد الدخول
+function startMessages(){
+  document.getElementById("passwordPage").style.display="none";
+  document.getElementById("card").style.display="block";
+  typeText(messages[0]);
+  i=1;
+}
+
+// تحقق من الباسورد
+function checkPassword(){
+  const userPass=document.getElementById("passInput").value;
+  if(userPass===correctPassword){
+    startMessages();
+  }else{
+    document.getElementById("errorMsg").innerText="كلمة السر غلط ❌";
+  }
+}
+
+/* نجوم */
+for(let s=0;s<70;s++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  star.style.animationDuration=(2+Math.random()*5)+"s";
+  document.body.appendChild(star);
+}
+
+/* قلوب */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  h.innerText="💌";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},600);
+
+</script>
+
+</body>
+</html>
